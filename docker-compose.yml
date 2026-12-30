@@ -1,0 +1,28 @@
+# file decrit les services qui doivent travailler ensemble
+
+# volumes conserve les donnees meme apres arret ou suppression du contenaire
+
+services:
+  web:
+    build: .
+    container_name: workshop-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+  db:
+    image: mysql:8.4
+    container_name: workshop-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3309:3306"
+    volumes:
+      - workshop_data:/var/lib/mysql
+      - ./sql/workshop.sql:/docker-entrypoint-initdb.d/workshop.sql
+  
+
+volumes:
+  workshop_data:
